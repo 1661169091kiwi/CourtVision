@@ -1,0 +1,11 @@
+{
+  "name": "courtvision",
+  "productName": "CourtVision",
+  "version": "1.2.1",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "45.7.0",
+    "resedit": "3.1.1"
+  }
+}

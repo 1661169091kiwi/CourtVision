@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" class="gl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>CourtVision · 智慧球场</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="manifest" href="app.webmanifest" />
+    <script>
+      if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme
+    </script>
+    <link rel="stylesheet" href="glass.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="glass.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="app"></main>
+    <nav aria-label="主导航" class="gl-dock gl-thick" data-glass="dock"></nav>
+    <dialog class="gl-dialog" aria-labelledby="dt"></dialog>
+    <div role="status" hidden id="toast" data-glass="banner" class="gl-toast gl-thick"></div>
+    <input id="upload" type="file" accept="video/*" hidden />
+  </body>
+</html>
