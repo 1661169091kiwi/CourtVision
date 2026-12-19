@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" class="gl" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourtVision 智慧球场 · 教学演示</title>
+<link rel="stylesheet" href="../../public/glass.css">
+<link rel="stylesheet" href="demo.css">
+<header>
+  <strong><img src="../../public/logo.svg" width="36" alt="">CourtVision</strong>
+  <nav aria-label="演示步骤">
+    <button>计分回放</button><button>回合复盘</button><button>动作分析</button><button>定点训练</button>
+  </nav>
+  <span>模拟演示</span>
+</header>
+<main>
+  <section class="gl-card" id="clip">
+    <video controls muted playsinline preload="metadata" src="../../replay-test.mp4"></video>
+    <h2>复盘鹰眼</h2>
+    <p>拖动进度条，查看预设计分事件。此处使用仓库的 7 秒合成片。</p>
+  </section>
+  <aside class="gl-card">
+    <h2>此刻比分</h2>
+    <div id="score"><div>选手 A<b id="points">0</b></div><div>选手 B<b>0</b></div></div>
+    <h2>回合时间线</h2>
+    <button data-time="3">00:03　查看第一分　15 比 0</button>
+    <button data-time="7">00:07　查看第二分　30 比 0</button>
+    <button class="primary" data-next>切换到教学案例</button>
+  </aside>
+  <section class="gl-card" hidden>
+    <div class="photo"><img src="court.png" alt="底线机位的正手接发球示意">
+      <span>第 12 回合　接发球</span>
+      <svg viewBox="0 0 1672 941" aria-hidden="true">
+        <path d="M747 561 Q945 199 1170 415" fill="none" stroke="#faff42" stroke-width="6" stroke-dasharray="15 10"/>
+        <ellipse cx="1170" cy="415" rx="19" ry="7" stroke="#faff42" fill="none" stroke-width="5"/>
+      </svg>
+    </div>
+    <h2>正手回球偏浅</h2>
+    <p>黄色虚线标出回球路线。落点在对方发球区内，未到深区。</p>
+  </section>
+  <aside class="gl-card" hidden>
+    <h2>回合复盘</h2>
+    <div class="map"></div>
+    <div class="row">对手发球<b>外角</b></div>
+    <div class="row">正手回球<b>斜线</b></div>
+    <h3>教师观察</h3>
+    <p>回球偏浅可能与来球或准备时机有关。用相似来球做一次侧拍练习。</p>
+    <button class="primary" data-next>查看训练动作</button>
+  </aside>
+  <section class="gl-card" hidden>
+    <div class="photo"><img src="swing.png" alt="正手击球的二维骨架示意"><span>侧面机位　骨架分析</span></div>
+    <h2>正手击球</h2>
+    <p>对照准备、引拍和击球时刻，检查学生何时开始转肩。</p>
+  </section>
+  <aside class="gl-card" hidden>
+    <h2>动作分析</h2>
+    <div class="row">关联记录<b>第 12 回合</b></div>
+    <div class="row">观察重点<b>引拍时机</b></div>
+    <h3>大模型建议示例</h3>
+    <p>回看相似来球下的成功与失误片段。若多次出现准备偏晚，可尝试提前转肩引拍。</p>
+    <h3><label for="cue">教师修改练习提示</label></h3>
+    <input id="cue" value="提前转肩引拍" maxlength="32">
+    <button class="primary" data-next>确认提示并布置练习</button>
+  </aside>
+  <section class="gl-card" hidden>
+    <h2>正手深区定点训练</h2>
+    <div class="map" id="target"></div>
+    <p>点击球场记录落点。绿色为目标区，白点为未命中的落点。</p>
+    <div class="controls"><button id="miss">未中</button><button id="undo">撤销</button><button id="sample">载入 10 球示例</button><button id="reset">重新练习</button></div>
+  </section>
+  <aside class="gl-card" hidden>
+    <h2>训练记录</h2>
+    <div class="row">来源<b>第 12 回合</b></div>
+    <div class="row">练习提示<b id="task"></b></div>
+    <div class="row">有效击球<b id="count"></b></div>
+    <div class="row">命中深区<b id="hits"></b></div>
+    <h3>命中率</h3>
+    <output aria-live="polite"></output>
+    <p id="feedback"></p>
+    <button class="primary" id="back">回看第 12 回合</button>
+  </aside>
+</main>
+<footer>本地演示，记录仅在本页保留。<span id="note"></span></footer>
+<script src="demo.js"></script>
+</html>
